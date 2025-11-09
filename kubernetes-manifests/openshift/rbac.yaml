@@ -1,0 +1,355 @@
+# RBAC configurations for ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: adservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cartservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: checkoutservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: currencyservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: emailservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: frontend
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: loadgenerator
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: paymentservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: productcatalogservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: recommendationservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: shippingservice
+  namespace: ddlabboutique
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: redis-cart
+  namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: scc-run-as-1000-role
+  namespace: ddlabboutique
+rules:
+  - apiGroups:
+      - security.openshift.io
+    resources:
+      - securitycontextconstraints
+    resourceNames:
+      - run-as-1000
+    verbs:
+      - use
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: adservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: adservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cartservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: cartservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: checkoutservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: checkoutservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: currencyservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: currencyservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: emailservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: emailservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: frontend-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: frontend
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: loadgenerator-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: loadgenerator
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: paymentservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: paymentservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: productcatalogservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: productcatalogservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: recommendationservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: recommendationservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: shippingservice-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: shippingservice
+    namespace: ddlabboutique
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: redis-cart-scc-run-as-1000-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: scc-run-as-1000-role
+subjects:
+  - kind: ServiceAccount
+    name: redis-cart
+    namespace: ddlabboutique
+---
+kind: Role
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: pod-reader
+  namespace: ddlabboutique
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch"]
+---
+kind: RoleBinding
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  name: read-pods
+  namespace: ddlabboutique
+subjects:
+  - kind: User
+    name: jane
+    apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io
+---
+# Privileged SCC for frontend service account (for Datadog APM hostPath)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: frontend-privileged-scc-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+  - kind: ServiceAccount
+    name: frontend
+    namespace: ddlabboutique
+---
+# Privileged SCC for checkoutservice service account (for Datadog APM hostPath)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: checkoutservice-privileged-scc-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+  - kind: ServiceAccount
+    name: checkoutservice
+    namespace: ddlabboutique
+---
+# Privileged SCC for shippingservice service account (for Datadog APM hostPath)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: shippingservice-privileged-scc-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+  - kind: ServiceAccount
+    name: shippingservice
+    namespace: ddlabboutique
+---
+# Privileged SCC for productcatalogservice service account (for Datadog APM hostPath)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: productcatalogservice-privileged-scc-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+  - kind: ServiceAccount
+    name: productcatalogservice
+    namespace: ddlabboutique
+---
+# Privileged SCC for recommendationservice service account (for Datadog APM hostPath)
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: recommendationservice-privileged-scc-binding
+  namespace: ddlabboutique
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: system:openshift:scc:privileged
+subjects:
+  - kind: ServiceAccount
+    name: recommendationservice
+    namespace: ddlabboutique

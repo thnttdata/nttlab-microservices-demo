@@ -1,0 +1,59 @@
+# Copyright 2020 Google LLC
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+FROM --platform=linux/amd64 golang:1.25.1 AS builder
+
+WORKDIR /src
+
+# Install build dependencies (Debian-based)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git \
+    ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install orchestrion
+RUN go install github.com/DataDog/orchestrion@latest
+
+# restore dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+
+# Build with orchestrion for Datadog instrumentation on x86
+RUN GOOS=linux GOARCH=amd64 CGO_ENABLED=0 orchestrion go build -o /go/bin/shippingservice .
+
+FROM scratch
+
+WORKDIR /src
+
+# Copy CA certificates for HTTPS calls
+COPY --from=builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+
+# Copy the binary
+COPY --from=builder /go/bin/shippingservice /src/shippingservice
+
+ENV APP_PORT=50051
+
+# Definition of this variable is used by 'skaffold debug' to identify a golang binary.
+# Default behavior - a failure prints a stack trace for the current goroutine.
+# See https://golang.org/pkg/runtime/
+ENV GOTRACEBACK=single
+
+# Datadog environment variables
+ENV DD_TRACE_ENABLED=true
+ENV DD_PROFILING_ENABLED=true
+ENV DD_DATA_STREAMS_ENABLED=true
+
+EXPOSE 50051
+ENTRYPOINT ["/src/shippingservice"]
